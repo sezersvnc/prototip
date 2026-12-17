@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Katma Karbon – Prototip Tanıtımı</title>
+<style>
+  @page { size: A4; margin: 16mm 16mm 18mm; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.5;
+    color: #1d2a24;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  h1, h2, h3 { color: #0e3b26; margin: 0; line-height: 1.25; }
+  h2 { font-size: 16pt; margin: 0 0 8pt; padding-bottom: 5pt; border-bottom: 2px solid #17603d; }
+  h3 { font-size: 11.5pt; margin: 12pt 0 4pt; }
+  p { margin: 0 0 6pt; }
+  ul, ol { margin: 0 0 6pt; padding-left: 16pt; }
+  li { margin-bottom: 3pt; }
+  strong { color: #0e3b26; }
+  .page-break { break-before: page; }
+  .avoid { break-inside: avoid; }
+
+  /* Kapak bandı */
+  .hero {
+    background: #0e3b26;
+    color: #fff;
+    border-radius: 10pt;
+    padding: 18pt 20pt 16pt;
+    margin-bottom: 14pt;
+    position: relative;
+  }
+  .hero .tag {
+    display: inline-block;
+    font-size: 8pt;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    background: rgba(255,255,255,.12);
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 20pt;
+    padding: 2pt 8pt;
+    margin-bottom: 8pt;
+  }
+  .hero h1 { color: #fff; font-size: 24pt; }
+  .hero .slogan { font-size: 13pt; margin-top: 4pt; color: #fde7b0; }
+  .hero .sub { font-size: 9.5pt; margin-top: 8pt; color: #d5e6dc; }
+  .logo {
+    position: absolute; right: 20pt; top: 18pt;
+    width: 36pt; height: 36pt; border-radius: 8pt; background: #17603d;
+    border: 1px solid rgba(255,255,255,.25);
+  }
+  .logo svg { width: 100%; height: 100%; }
+
+  /* Kutular */
+  .callout {
+    background: #fff7e0;
+    border: 1.5px solid #f59e0b;
+    border-radius: 8pt;
+    padding: 10pt 12pt;
+    margin: 8pt 0 10pt;
+  }
+  .callout .title { font-weight: 700; color: #7a4a00; font-size: 11.5pt; margin-bottom: 3pt; }
+  .note {
+    background: #f1f6f3;
+    border-left: 3px solid #17603d;
+    border-radius: 4pt;
+    padding: 7pt 10pt;
+    margin: 8pt 0;
+    font-size: 9.5pt;
+  }
+  .kbd {
+    display: inline-block;
+    font-weight: 600;
+    background: #17603d; color: #fff;
+    border-radius: 4pt;
+    padding: 0 5pt;
+    font-size: 9pt;
+    white-space: nowrap;
+  }
+  .kbd.amber { background: #f59e0b; color: #3d2600; }
+
+  /* Adım listesi */
+  .steps { list-style: none; padding: 0; margin: 4pt 0 6pt; counter-reset: s; }
+  .steps > li {
+    counter-increment: s;
+    position: relative;
+    padding: 6pt 8pt 6pt 32pt;
+    margin-bottom: 4pt;
+    border: 1px solid #dfe8e3;
+    border-radius: 6pt;
+    background: #fff;
+    break-inside: avoid;
+  }
+  .steps > li::before {
+    content: counter(s);
+    position: absolute; left: 8pt; top: 6pt;
+    width: 17pt; height: 17pt; border-radius: 50%;
+    background: #17603d; color: #fff;
+    font-weight: 700; font-size: 9pt;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .steps.amber > li::before { background: #f59e0b; color: #3d2600; }
+  .steps .what { font-weight: 700; color: #0e3b26; }
+  .steps .click { font-size: 9.5pt; color: #4b5a53; }
+
+  /* Roller */
+  .roles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8pt; margin: 6pt 0 8pt; }
+  .role { border: 1px solid #dfe8e3; border-radius: 6pt; padding: 8pt 9pt; font-size: 9.5pt; break-inside: avoid; }
+  .role .r { font-size: 7.5pt; text-transform: uppercase; letter-spacing: .05em; color: #b26b00; font-weight: 700; }
+  .role .n { font-weight: 700; color: #0e3b26; font-size: 10.5pt; margin: 1pt 0 4pt; }
+  .role ul { padding-left: 12pt; margin: 0; }
+  .role li { margin-bottom: 1pt; }
+
+  /* Zincir */
+  .chain { display: flex; align-items: stretch; gap: 0; margin: 8pt 0 10pt; }
+  .node {
+    flex: 1; border: 1px solid #cfdcd5; border-radius: 6pt; padding: 7pt 8pt;
+    background: #fff; text-align: center; font-size: 9pt;
+  }
+  .node .who { color: #4b5a53; font-size: 8pt; }
+  .node .name { font-weight: 700; color: #0e3b26; font-size: 9.5pt; }
+  .node .ton { font-size: 15pt; font-weight: 700; color: #17603d; margin-top: 2pt; }
+  .node.hl { border: 1.5px solid #f59e0b; background: #fffaf0; }
+  .arrow { width: 18pt; display: flex; align-items: center; justify-content: center; color: #f59e0b; font-weight: 700; font-size: 14pt; }
+
+  .formula { display: flex; align-items: center; gap: 6pt; margin: 6pt 0 8pt; }
+  .formula .box { flex: 1; border-radius: 6pt; padding: 6pt 8pt; text-align: center; font-weight: 600; font-size: 10pt; border: 1px solid #cfdcd5; background: #f6faf8; }
+  .formula .box.result { background: #fff7e0; border-color: #f59e0b; }
+  .formula .op { font-weight: 700; font-size: 14pt; color: #17603d; }
+
+  table { width: 100%; border-collapse: collapse; margin: 4pt 0 8pt; font-size: 9.5pt; }
+  th { text-align: left; background: #0e3b26; color: #fff; font-weight: 600; padding: 5pt 7pt; }
+  td { padding: 5pt 7pt; border-bottom: 1px solid #e3ebe6; vertical-align: top; }
+  tr:nth-child(even) td { background: #f7faf8; }
+  td.num { text-align: right; white-space: nowrap; font-weight: 600; color: #0e3b26; }
+
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10pt; }
+  .card { border: 1px solid #dfe8e3; border-radius: 6pt; padding: 8pt 10pt; break-inside: avoid; }
+  .card h3 { margin-top: 0; }
+  .big { font-size: 17pt; font-weight: 700; color: #17603d; }
+
+  .footer-note { margin-top: 12pt; font-size: 8.5pt; color: #6b7a73; border-top: 1px solid #dfe8e3; padding-top: 6pt; }
+</style>
+</head>
+<body>
+
+<!-- ============ SAYFA 1: NASIL KULLANILIR ============ -->
+<div class="hero">
+  <div class="logo">
+    <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+      <g transform="translate(6 6) scale(0.8333)" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+        <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+      </g>
+      <circle cx="26" cy="26" r="4" fill="#f59e0b"/>
+    </svg>
+  </div>
+  <div class="tag">TEKNOFEST · Finansal Teknolojiler · Prototip</div>
+  <h1>Katma Karbon</h1>
+  <div class="slogan">Para faturayla akıyor, karbon da faturayla aksın.</div>
+  <div class="sub">Her e-faturaya ürünün karbon değerini ekleyen, karbonu tedarik zinciri boyunca KDV gibi devreden ve düşük karbonu daha ucuz finansmanla ödüllendiren sistemin tıklanabilir prototipi.</div>
+</div>
+
+<h2>1. Nasıl kullanılır?</h2>
+
+<p>Uygulama tarayıcıda çalışır; kurulum, üyelik veya şifre gerekmez. Bilgisayardan ya da telefondan açabilirsiniz.</p>
+
+<div class="callout avoid">
+  <div class="title">En kolay yol: Demo Senaryosu</div>
+  <p style="margin:0">Uygulamada <strong>hazır bir demo senaryosu</strong> var. Her sayfanın sağ alt köşesindeki <span class="kbd amber">Demo Senaryosu</span> düğmesine basıp <span class="kbd">Senaryoyu başlat</span> deyin. Sistem sizi 5 adımda, yaklaşık <strong>1 dakikada</strong> bütün hikâyede gezdirir: her adımda ilgili paneli açar ve bakmanız gereken yeri <strong>sarı çerçeveyle</strong> gösterir. İlk kez bakıyorsanız buradan başlamanızı öneririz.</p>
+</div>
+
+<h3>Demo senaryosunun adımları</h3>
+<ol class="steps amber">
+  <li><span class="what">Hurdacı fatura keser (0,3 t CO₂e).</span><br><span class="click">Çelik üreticisinin "Gelen faturalar" sayfasında hurda faturası ve üzerindeki karbon görünür. → <span class="kbd">İleri</span></span></li>
+  <li><span class="what">Çelik üreticisi kendi karbonunu ekler (1,9 t CO₂e).</span><br><span class="click">Fatura formu hazır gelir: 0,3 t gelen + 1,6 t kendi = 1,9 t. → <span class="kbd">Faturayı gönder</span>, sonra <span class="kbd">İleri</span></span></li>
+  <li><span class="what">Yapay zekâ beyanı doğrular.</span><br><span class="click">Karbon beyanı enerji faturalarıyla karşılaştırılır, sapma %0,8 → "Doğrulandı". → <span class="kbd">Doğrulamayı çalıştır</span>, sonra <span class="kbd">İleri</span></span></li>
+  <li><span class="what">Banka düşük karbonu ödüllendirir.</span><br><span class="click">A karnesi sayesinde iskonto %36 yerine %33 → 1.250 TL tasarruf. → <span class="kbd">Finansmanı onayla</span>, sonra <span class="kbd">İleri</span></span></li>
+  <li><span class="what">İhracatçı AB (SKDM) raporunu tek tıkla alır (2,4 t CO₂e).</span><br><span class="click">Gerçek tedarikçi verisiyle tahmini 29.765 € tasarruf. → <span class="kbd">Raporu oluştur</span>, sonra <span class="kbd">Bitir</span></span></li>
+</ol>
+<p style="font-size:9.5pt">Adımlar arasında klavyedeki ← / → tuşlarıyla da geçebilirsiniz. Panel küçültülebilir; küçültünce kaldığınız adım düğmede görünür.</p>
+
+<h3>Kendiniz gezmek isterseniz</h3>
+<ol>
+  <li>Açılış sayfasında <span class="kbd">Giriş Yap</span>'a basın.</li>
+  <li>Bir rol seçin ve <span class="kbd">Demo hesabıyla gir</span> deyin. Kullanıcı adı ve şifre alanları yalnızca görüntü içindir.</li>
+  <li>Sol menüden sayfalar arasında gezin. Rol değiştirmek için sağ üstteki <strong>Rol değiştir</strong>'i kullanın.</li>
+</ol>
+
+<div class="roles">
+  <div class="role">
+    <div class="r">KOBİ / Tedarikçi</div>
+    <div class="n">Anadolu Çelik Profil A.Ş.</div>
+    <ul>
+      <li>Karbon karnesi ve aylık karbon</li>
+      <li>Gelen enerji ve hammadde faturaları</li>
+      <li>Karbonlu fatura kesme</li>
+      <li>Erken ödeme (finansman)</li>
+      <li>Doğrulama uyarıları</li>
+    </ul>
+  </div>
+  <div class="role">
+    <div class="r">Büyük şirket / İhracatçı</div>
+    <div class="n">Ege Makine A.Ş.</div>
+    <ul>
+      <li>Tedarik zincirinden gelen karbon</li>
+      <li>Tedarikçi ağı ve davet</li>
+      <li>Ürünün karbon ağacı</li>
+      <li>SKDM / AB raporu</li>
+    </ul>
+  </div>
+  <div class="role">
+    <div class="r">Banka</div>
+    <div class="n">Örnek Bank</div>
+    <ul>
+      <li>Finansman başvuruları, onay / ret</li>
+      <li>İskonto hesaplayıcı</li>
+      <li>Yeşil portföy ve emisyonlar</li>
+    </ul>
+  </div>
+</div>
+
+<div class="note avoid">
+  <strong>Bilmeniz gerekenler:</strong> Tüm firma adları ve rakamlar kurgusaldır. Yaptığınız işlemler (kesilen faturalar, onaylar) yalnızca sizin tarayıcınızda saklanır; başkaları görmez. Her şeyi baştan almak için sol menüdeki <strong>Demo verilerini sıfırla</strong>'yı kullanın. Gerçek e-fatura, e-posta veya ödeme gönderilmez.
+</div>
+
+<!-- ============ SAYFA 2+: AMAÇLAR ============ -->
+<h2 style="margin-top:16pt">2. Ne amaçlıyoruz?</h2>
+
+<h3>Sorun</h3>
+<p>AB, 2026'dan itibaren <strong>Sınırda Karbon Düzenleme Mekanizması (SKDM / CBAM)</strong> ile ithal ürünlerin karbonu için ödeme istiyor. Türkiye'de de Emisyon Ticaret Sistemi geliyor. Ama bir ürünün karbonunu bilmek için tüm tedarikçilerin karbonunu bilmek gerekir ve bugün bu veri yok. Firmalar tahmin yapıyor; tahmin için kullanılan <strong>varsayılan değerler bilerek yüksek tutulduğu için</strong> ihracatçı fazladan para ödüyor. KOBİ'ler ise karbon hesabı yapacak bilgi ve kaynağa sahip değil.</p>
+
+<h3>Fikir: karbon da KDV gibi devredilsin</h3>
+<p>KDV'de her firma aldığı faturadaki vergiyi bilir, üstüne kendi kattığını ekler ve sattığı ürünün faturasına yazar. Katma Karbon aynı mantığı karbona uygular:</p>
+<div class="formula avoid">
+  <div class="box">Tedarikçiden gelen karbon</div>
+  <div class="op">+</div>
+  <div class="box">Kendi ürettiğin karbon</div>
+  <div class="op">=</div>
+  <div class="box result">Sattığın ürünün faturasına yazılan karbon</div>
+</div>
+<p>Böylece ürünün karbon ayak izi zincir boyunca <strong>kendiliğinden birikir</strong>. Kimsenin anket doldurmasına ya da tahmin yapmasına gerek kalmaz. Türkiye'de B2B ticaretin neredeyse tamamı zaten e-faturayla döndüğü için yeni bir sistem kurmak gerekmiyor; <strong>var olan faturaya bir alan eklemek</strong> yeterli.</p>
+
+<h3>Prototipteki örnek zincir</h3>
+<div class="chain avoid">
+  <div class="node"><div class="who">Hurdacı</div><div class="name">Demir Hurda Ltd.</div><div class="ton">0,3 t</div><div class="who">6 t hurda</div></div>
+  <div class="arrow">→</div>
+  <div class="node"><div class="who">Çelik üreticisi (KOBİ)</div><div class="name">Anadolu Çelik Profil</div><div class="ton">1,9 t</div><div class="who">+1,6 t kendi enerjisi</div></div>
+  <div class="arrow">→</div>
+  <div class="node"><div class="who">Makine üreticisi</div><div class="name">Ege Makine</div><div class="ton">2,4 t</div><div class="who">CNC tezgâhı / adet</div></div>
+  <div class="arrow">→</div>
+  <div class="node hl"><div class="who">AB'li alıcı</div><div class="name">Müller Maschinen</div><div class="ton" style="font-size:11pt;margin-top:5pt">SKDM beyanı</div><div class="who">gerçek veriyle</div></div>
+</div>
+
+<h3 class="page-break" style="margin-top:0">Sistemin dört parçası</h3>
+<div class="grid2">
+  <div class="card">
+    <h3>1. Kendi karbonunu otomatik hesaplama</h3>
+    <p style="font-size:9.5pt">Firmanın zaten elinde olan elektrik, doğalgaz ve mazot faturalarından hesaplanır:</p>
+    <p style="text-align:center;font-weight:600;margin:4pt 0">faaliyet miktarı × emisyon faktörü</p>
+    <p style="font-size:9pt;margin:0">Örn. 200.000 kWh × 0,44 kg/kWh. Toplam aylık üretime bölünür, ton başına karbon bulunur ve kesilen her faturaya otomatik eklenir. Fatura kesen kişi hiçbir şey hesaplamaz.</p>
+  </div>
+  <div class="card">
+    <h3>2. Yapay zekâ doğrulaması</h3>
+    <p style="font-size:9.5pt">Karbonu düşük gösterip haksız indirim almayı önlemek için beyan firmanın kendi faturalarıyla karşılaştırılır:</p>
+    <ul style="font-size:9pt">
+      <li>Tedarikçi karbonu, gelen faturalarla eşleşiyor mu?</li>
+      <li>Kendi karbonu, enerji tüketimiyle uyumlu mu? <span style="white-space:nowrap">(±%10)</span></li>
+      <li>Ton başına karbon sektöre göre makul mü?</li>
+    </ul>
+    <p style="font-size:9pt;margin:0">Örnek uyarı: "Mart'ta beyan edilen karbon, elektrik tüketiminize göre %18 düşük görünüyor."</p>
+  </div>
+  <div class="card">
+    <h3>3. Düşük karbon = ucuz finansman</h3>
+    <p style="font-size:9.5pt">Her firmanın bir <strong>karbon karnesi</strong> (A–E) olur. Doğrulanmış faturayı bankada erken ödemeye çeviren firma, karnesine göre 0,5–3 puan daha düşük iskonto öder.</p>
+    <p style="margin:0"><span class="big">%36 → %33</span><br><span style="font-size:9pt">202.800 TL, 75 gün vadeli faturada <strong>1.250 TL tasarruf</strong></span></p>
+  </div>
+  <div class="card">
+    <h3>4. Tek tıkla SKDM raporu</h3>
+    <p style="font-size:9.5pt">İhracatçı, tedarikçilerinden gelen gerçek veriyle ürün başına karbonu raporlar ve yüksek varsayılan değerleri kullanmak zorunda kalmaz.</p>
+    <p style="margin:0"><span class="big">29.765 €</span><br><span style="font-size:9pt">Örnekte 381,6 t daha az beyan, tahmini yıllık tasarruf</span></p>
+  </div>
+</div>
+
+<h3>Kim ne kazanıyor?</h3>
+<table class="avoid">
+  <tr><th style="width:22%">Taraf</th><th>Kazancı</th></tr>
+  <tr><td><strong>KOBİ / tedarikçi</strong></td><td>Karbon hesabıyla uğraşmadan güvenilir veri üretir, büyük müşterilerinin tedarikçi listesinde kalır, daha ucuz finansman alır.</td></tr>
+  <tr><td><strong>İhracatçı</strong></td><td>Tedarik zincirinin karbonunu gerçek veriyle bilir, SKDM'de varsayılan değerlere göre tasarruf eder, raporu tek tıkla hazırlar.</td></tr>
+  <tr><td><strong>Banka</strong></td><td>Yeşil portföy oluşturur, iklim riskini daha iyi fiyatlar, "finanse edilen emisyonlar" raporlamasını kolaylaştırır.</td></tr>
+  <tr><td><strong>AB'li alıcı</strong></td><td>İzlenebilir, faturaya bağlı ve doğrulanmış karbon beyanı alır.</td></tr>
+</table>
+
+<h3>Neden şimdi?</h3>
+<ul>
+  <li><strong>SKDM / CBAM:</strong> AB'ye ihracat yapan firmalar için karbon artık doğrudan bir maliyet kalemi.</li>
+  <li><strong>Türkiye Emisyon Ticaret Sistemi:</strong> Pilot dönemle birlikte karbonu ölçmek ve raporlamak zorunlu hâle geliyor.</li>
+  <li><strong>e-Fatura altyapısı hazır:</strong> Yeni bir alışkanlık değil, mevcut akışa küçük bir ek; UBL-TR faturaya bir ek belge ve alan olarak eklenebilir (prototipte XML önizlemesi var).</li>
+</ul>
+
+<div class="footer-note">
+  Bu belge ve uygulama TEKNOFEST Finansal Teknolojiler yarışması için hazırlanmış bir prototipi tanıtır. Uygulama yalnızca arayüzden oluşur; arka planda gerçek bir sunucu, veritabanı, GİB veya banka bağlantısı yoktur. Emisyon faktörleri (elektrik 0,44 kg CO₂e/kWh, doğalgaz 2,0 kg CO₂e/m³, mazot 2,7 kg CO₂e/L), iskonto oranları, karne eşikleri, SKDM varsayılan değerleri ve 78 €/t karbon fiyatı demo değerleridir. Tüm firma adları kurgusaldır.
+</div>
+
+</body>
+</html>
